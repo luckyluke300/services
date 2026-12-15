@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARLO STUDIO // Fixed-Price Web3 Sprints (USDC)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D0D0D;
+      --surface: #141414;
+      --surface-2: #1C1C1C;
+      --border: #2B2B2B;
+      --border-strong: #444444;
+      --text: #F2F2EE;
+      --muted: #8E8E87;
+      --volt: #CCFF00;
+      --danger: #FF3B30;
+      --ok: #28CD41;
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+
+    .mono { font-family: var(--font-mono); }
+    .display { font-family: var(--font-display); }
+
+    /* Top Ticker Strip */
+    .ticker {
+      border-bottom: 1px solid var(--border);
+      background: var(--volt);
+      color: #0D0D0D;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Shell */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border: 1px solid var(--volt);
+      color: var(--volt);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover { color: var(--volt); }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-left {
+      padding: 56px 28px 48px;
+      border-right: 1px solid var(--border);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--volt);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-volt {
+      background: var(--volt);
+      color: #0D0D0D;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 13px 20px;
+      border: 1px solid var(--volt);
+      transition: background 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-volt:hover {
+      background: var(--text);
+      border-color: var(--text);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 13px 18px;
+      border: 1px solid var(--border-strong);
+      transition: border-color 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--volt);
+      color: var(--volt);
+    }
+
+    /* Hero Right: Interactive Live Bug Sandbox */
+    .sandbox-panel {
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sandbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+    }
+
+    .mode-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 5px 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .mode-btn.active-broken {
+      background: var(--danger);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .mode-btn.active-fixed {
+      background: var(--volt);
+      color: #0D0D0D;
+      font-weight: 600;
+    }
+
+    .phone-stage {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 310px;
+      border: 1px solid var(--border-strong);
+      background: #0A0A0A;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .phone-body {
+      padding: 18px 14px;
+      min-height: 190px;
+      position: relative;
+    }
+
+    .sim-dapp-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sim-chain-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .sim-chain-badge.bad { border-color: var(--danger); color: var(--danger); }
+    .sim-chain-badge.good { border-color: var(--ok); color: var(--ok); }
+
+    .sim-action-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: #0D0D0D;
+      transition: opacity 0.15s;
+    }
+
+    .sim-action-btn.frozen {
+      background: #333;
+      border-color: #444;
+      color: #777;
+      cursor: not-allowed;
+    }
+
+    /* Intentionally cropped broken modal */
+    .broken-clip-box {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid var(--danger);
+      background: rgba(255, 59, 48, 0.12);
+      color: #ff8b85;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      width: 135%;
+      white-space: nowrap;
+    }
+
+    .fixed-ok-box {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid var(--ok);
+      background: rgba(40, 205, 65, 0.08);
+      color: #8bf59b;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .sandbox-caption {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Section Header */
+    .sec-head {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sec-head strong { color: var(--text); }
+
+    /* Interactive Sprint Configurator */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .config-left {
+      border-right: 1px solid var(--border);
+    }
+
+    .pkg-row {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .pkg-row:last-child { border-bottom: none; }
+
+    .pkg-row.selected {
+      background: rgba(204, 255, 0, 0.04);
+    }
+
+    .pkg-main {
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .pkg-row.selected .check-box {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: #0D0D0D;
+    }
+
+    .pkg-title-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .pkg-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .pkg-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border: 1px solid var(--volt);
+      color: var(--volt);
+      text-transform: uppercase;
+    }
+
+    .pkg-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .spec-toggle {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text);
+      text-transform: uppercase;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 2px;
+    }
+
+    .spec-toggle:hover { color: var(--volt); border-color: var(--volt); }
+
+    .pkg-price-col {
+      text-align: right;
+      font-family: var(--font-mono);
+    }
+
+    .pkg-price {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pkg-eta {
+      font-size: 11px;
+      color: var(--volt);
+      margin-top: 2px;
+    }
+
+    /* Expandable Spec Drawer */
+    .pkg-drawer {
+      display: none;
+      padding: 0 24px 20px 68px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pkg-drawer.open { display: block; }
+
+    .pkg-drawer ul {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-bottom: 10px;
+    }
+
+    .pkg-drawer li {
+      padding: 5px 0;
+      display: flex;
+      gap: 10px;
+    }
+
+    .pkg-drawer li::before {
+      content: "→";
+      color: var(--volt);
+      font-family: var(--font-mono);
+    }
+
+    .pkg-req {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      color: var(--text);
+    }
+
+    /* Add-ons Bar */
+    .addons-wrap {
+      padding: 18px 24px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .addons-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .addons-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .addon-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+
+    .addon-btn:hover { border-color: var(--text); color: var(--text); }
+
+    .addon-btn.active {
+      background: var(--volt);
+      border-color: var(--volt);
+      color: #0D0D0D;
+      font-weight: 600;
+    }
+
+    /* Right Live Quote & Brief Panel */
+    .quote-panel {
+      padding: 24px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .quote-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chain-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+    }
+
+    .chain-btn {
+      padding: 4px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .chain-btn.active {
+      background: var(--text);
+      color: #0D0D0D;
+      font-weight: 600;
+    }
+
+    .quote-numbers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .q-cell {
+      padding: 14px;
+      border-right: 1px solid var(--border);
+    }
+
+    .q-cell:last-child { border-right: none; }
+
+    .q-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .q-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .q-val.volt { color: var(--volt); }
+
+    .brief-box {
+      border: 1px solid var(--border-strong);
+      background: #090909;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #D0D0C8;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      min-height: 130px;
+    }
+
+    .quote-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* 3-Step Protocol + Security Strip */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proc-cell {
+      padding: 26px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .proc-cell:last-child { border-right: none; }
+
+    .proc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--volt);
+      margin-bottom: 10px;
+    }
+
+    .proc-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .proc-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .security-bar {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .security-bar p {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .security-bar strong { color: var(--text); }
+
+    .stamp {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      border: 1px solid var(--volt);
+      color: var(--volt);
+      padding: 6px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .foot-links a:hover, .foot-links button:hover { color: var(--volt); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--volt);
+      color: #0D0D0D;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 16px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform 0.2s, opacity 0.2s;
+      z-index: 99;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 900px) {
+      .hero, .config-grid, .process-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-left, .config-left, .proc-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .proc-cell:last-child { border-bottom: none; }
+      .pkg-drawer { padding-left: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Utility Ticker -->
+  <div class="ticker">
+    <span>● OPEN FOR 24–48H WEB3 SPRINTS</span>
+    <span>FIXED PRICES IN USDC (BASE / ETH) • ZERO PRIVATE KEYS REQUIRED</span>
+  </div>
+
+  <div class="shell">
+    <!-- Navigation -->
+    <nav class="nav">
+      <div class="brand">
+        <span>CARLO STUDIO</span>
+        <span class="brand-tag">SERVICES</span>
+      </div>
+      <div class="nav-links">
+        <a href="#builder">Build Quote</a>
+        <a href="#process">How It Works</a>
+        <a href="https://luckyluke300.github.io/portfolio/" target="_blank">Portfolio ↗</a>
+        <a href="https://x.com/cashcarlo24" target="_blank">X (@cashcarlo24) ↗</a>
+      </div>
+    </nav>
+
+    <!-- Hero + Interactive Bug Sandbox -->
+    <header class="hero">
+      <div class="hero-left">
+        <div class="kicker">// SOLO ONCHAIN FRONTEND &amp; BOT EXECUTION</div>
+        <h1>Ship Clean Web3 Frontends. Fix Broken Wallets Fast.</h1>
+        <p class="hero-sub">
+          Direct execution by Carlo (<span class="mono" style="color:var(--text);">@cashcarlo24</span>)—no agencies, no hourly padding. Pick your exact sprint below, test the staging preview on your own phone, and settle in USDC on Base or Ethereum.
+        </p>
+        <div class="btn-row">
+          <a href="#builder" class="btn-volt">Configure Your Sprint ↓</a>
+          <a href="https://tapstar.space" target="_blank" class="btn-ghost">Live Proof: TapStar ↗</a>
+          <a href="https://luckyluke300.github.io/portfolio/" target="_blank" class="btn-ghost">View Portfolio ↗</a>
+        </div>
+      </div>
+
+      <!-- Interactive Before/After Mobile dApp Sandbox -->
+      <aside class="sandbox-panel">
+        <div class="sandbox-top">
+          <span>LIVE BUG SANDBOX</span>
+          <div class="mode-switch">
+            <button id="btn-broken" class="mode-btn active-broken" onclick="setSandbox('broken')">BROKEN</button>
+            <button id="btn-fixed" class="mode-btn" onclick="setSandbox('fixed')">FIXED</button>
+          </div>
+        </div>
+
+        <div class="phone-stage">
+          <div class="phone-frame">
+            <div class="phone-bar">
+              <span>iOS Safari • 375px</span>
+              <span id="sim-status-label" style="color: var(--danger);">BUGGY LAUNCH</span>
+            </div>
+            <div class="phone-body">
+              <div class="sim-dapp-title">
+                <strong>YOUR-DAPP.XYZ</strong>
+                <span id="sim-chain" class="sim-chain-badge bad">ETH Mainnet</span>
+              </div>
+              <p style="font-size: 12px; color: var(--muted);">
+                Click the button below to test what your users experience right now.
+              </p>
+              <button id="sim-mint-btn" class="sim-action-btn" onclick="triggerSimAction()">
+                Mint / Pay 0.01 ETH
+              </button>
+              <div id="sim-output"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sandbox-caption">
+          <span id="sim-caption-text">Test the bug → then toggle FIXED</span>
+          <button onclick="resetSandbox()" style="color: var(--volt); text-decoration: underline;">Reset</button>
+        </div>
+      </aside>
+    </header>
+
+    <!-- Sprint Configurator Section -->
+    <div id="builder" class="sec-head">
+      <strong>01 // INTERACTIVE SPRINT CONFIGURATOR</strong>
+      <span>SELECT PACKAGES TO AUTO-CALCULATE USDC QUOTE &amp; DM BRIEF</span>
+    </div>
+
+    <section class="config-grid">
+      <!-- Left: Selectable Packages + Spec Accordions -->
+      <div class="config-left">
+
+        <!-- Package 1 -->
+        <div class="pkg-row selected" id="row-mobile">
+          <div class="pkg-main">
+            <button class="check-box" onclick="togglePkg('mobile')" aria-label="Toggle Mobile Fix">✓</button>
+            <div>
+              <div class="pkg-title-line">
+                <h2 class="pkg-title">Mobile &amp; Wallet Fix</h2>
+                <span class="pkg-badge">24h Sprint</span>
+              </div>
+              <p class="pkg-desc">Fix wallet connection drops, cropped iOS/Android modals, wrong-chain errors, and stuck mint/pay buttons.</p>
+              <button class="spec-toggle" onclick="toggleDrawer('mobile')">+ View Full Deliverables</button>
+            </div>
+            <div class="pkg-price-col">
+              <div class="pkg-price">$80</div>
+              <div class="pkg-eta">USDC • 24H</div>
+            </div>
+          </div>
+          <div class="pkg-drawer" id="drawer-mobile">
+            <ul>
+              <li>Fix cropped wallet modals, navbars, and layouts on iPhone Safari &amp; Android Chrome.</li>
+              <li>Auto-prompt 1-click network switching to Base before transactions fire.</li>
+              <li>Graceful disconnect &amp; rejected-signature recovery so buttons never freeze.</li>
+            </ul>
+            <div class="pkg-req">REQ: Frontend repo access or source zip. No private keys.</div>
+          </div>
+        </div>
+
+        <!-- Package 2 -->
+        <div class="pkg-row" id="row-claim">
+          <div class="pkg-main">
+            <button class="check-box" onclick="togglePkg('claim')" aria-label="Toggle Mint Page"></button>
+            <div>
+              <div class="pkg-title-line">
+                <h2 class="pkg-title">Mint / Claim / Checkout Page</h2>
+                <span class="pkg-badge">Most Popular</span>
+              </div>
+              <p class="pkg-desc">Complete wallet-connected page wiring your smart contract or USDC checkout flow to users cleanly.</p>
+              <button class="spec-toggle" onclick="toggleDrawer('claim')">+ View Full Deliverables</button>
+            </div>
+            <div class="pkg-price-col">
+              <div class="pkg-price">$180</div>
+              <div class="pkg-eta">USDC • 48H</div>
+            </div>
+          </div>
+          <div class="pkg-drawer" id="drawer-claim">
+            <ul>
+              <li>MetaMask, Coinbase Wallet, Rainbow, Phantom, and WalletConnect via Wagmi/RainbowKit.</li>
+              <li>Live onchain reads: remaining supply, user balance, eligibility, and real-time price.</li>
+              <li>Clear pending spinners, error states, and direct Basescan/Etherscan receipt links.</li>
+            </ul>
+            <div class="pkg-req">REQ: Verified contract address + ABI. Styled to match your brand.</div>
+          </div>
+        </div>
+
+        <!-- Package 3 -->
+        <div class="pkg-row" id="row-bot">
+          <div class="pkg-main">
+            <button class="check-box" onclick="togglePkg('bot')" aria-label="Toggle Bot"></button>
+            <div>
+              <div class="pkg-title-line">
+                <h2 class="pkg-title">Discord / Telegram Notifier Bot</h2>
+              </div>
+              <p class="pkg-desc">Serverless onchain event listener broadcasting live mints, buys, or stakes straight into your community.</p>
+              <button class="spec-toggle" onclick="toggleDrawer('bot')">+ View Full Deliverables</button>
+            </div>
+            <div class="pkg-price-col">
+              <div class="pkg-price">$250</div>
+              <div class="pkg-eta">USDC • 48H</div>
+            </div>
+          </div>
+          <div class="pkg-drawer" id="drawer-bot">
+            <ul>
+              <li>24/7 contract event listener for mints, purchases, stakes, or transfers.</li>
+              <li>Clean formatted embeds showing wallet address, amount, and direct Basescan tx link.</li>
+              <li>Deployed on Cloudflare Workers so it runs reliably with $0 monthly server bills.</li>
+            </ul>
+            <div class="pkg-req">REQ: Discord Webhook URL (or Telegram bot token) + contract address.</div>
+          </div>
+        </div>
+
+        <!-- Optional Add-ons -->
+        <div class="addons-wrap">
+          <div class="addons-label">Optional Add-Ons (Click to include)</div>
+          <div class="addons-list">
+            <button class="addon-btn" id="addon-rush" onclick="toggleAddon('rush')">+ Rush 12h Priority (+$50)</button>
+            <button class="addon-btn" id="addon-multi" onclick="toggleAddon('multi')">+ Base + ETH Multi-Chain (+$40)</button>
+            <button class="addon-btn" id="addon-deploy" onclick="toggleAddon('deploy')">+ Vercel / Cloudflare Deploy (+$30)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Quote + Generated Brief -->
+      <aside class="quote-panel">
+        <div>
+          <div class="quote-header">
+            <span>LIVE ESTIMATE</span>
+            <div class="chain-toggle">
+              <button id="chain-base" class="chain-btn active" onclick="setChain('Base')">BASE USDC</button>
+              <button id="chain-eth" class="chain-btn" onclick="setChain('Ethereum')">ETH USDC</button>
+            </div>
+          </div>
+
+          <div class="quote-numbers" style="margin-top: 14px;">
+            <div class="q-cell">
+              <div class="q-label">Total Fixed Price</div>
+              <div class="q-val volt" id="q-total">$80</div>
+            </div>
+            <div class="q-cell">
+              <div class="q-label">50% Kickoff Deposit</div>
+              <div class="q-val" id="q-deposit">$40</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="q-label" style="margin-bottom: 6px;">AUTO-GENERATED DM BRIEF (READY TO PASTE)</div>
+          <div class="brief-box" id="brief-preview"></div>
+        </div>
+
+        <div class="quote-actions">
+          <button class="btn-volt" style="width: 100%; justify-content: center;" onclick="copyBrief()">
+            Copy Brief to Clipboard
+          </button>
+          <div class="quote-actions-row">
+            <a href="https://x.com/cashcarlo24" target="_blank" class="btn-ghost" style="justify-content: center;">DM on X ↗</a>
+            <button class="btn-ghost" style="justify-content: center;" onclick="copyDiscord()">Copy Discord</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3-Step Process -->
+    <div id="process" class="sec-head">
+      <strong>02 // EXECUTION PROTOCOL</strong>
+      <span>SIMPLE 3-STEP HANDOFF</span>
+    </div>
+
+    <section class="process-grid">
+      <div class="proc-cell">
+        <div class="proc-num">STEP 01 // AUDIT</div>
+        <h3 class="proc-title">Send Your Link or Repo</h3>
+        <p class="proc-text">Paste your generated brief via X (@cashcarlo24) or Discord (luckyluke7057). We confirm the exact scope and lock in the flat USDC price.</p>
+      </div>
+      <div class="proc-cell">
+        <div class="proc-num">STEP 02 // LIVE STAGING</div>
+        <h3 class="proc-title">50% Deposit &amp; Preview</h3>
+        <p class="proc-text">Send 50% upfront in USDC. I start immediately and deploy a live staging URL so you can test every wallet click on your own phone.</p>
+      </div>
+      <div class="proc-cell">
+        <div class="proc-num">STEP 03 // HANDOFF</div>
+        <h3 class="proc-title">Approve &amp; Merge PR</h3>
+        <p class="proc-text">Once you verify the live staging link and approve, send the final 50% and I push the clean PR or production files immediately.</p>
+      </div>
+    </section>
+
+    <!-- Security Guarantee -->
+    <section class="security-bar">
+      <p>
+        <strong>Zero Private-Key Guarantee:</strong> I never ask for seed phrases, private keys, or deployer wallet access. All work is delivered using only your public contract address, public ABI, and frontend repository.
+      </p>
+      <div class="stamp">NON-CUSTODIAL WORKFLOW</div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>CARLO STUDIO • FIXED-PRICE WEB3 SPRINTS IN USDC</div>
+      <div class="foot-links">
+        <a href="https://luckyluke300.github.io/portfolio/" target="_blank">Portfolio ↗</a>
+        <a href="https://github.com/luckyluke300" target="_blank">GitHub ↗</a>
+        <a href="https://x.com/cashcarlo24" target="_blank">@cashcarlo24 ↗</a>
+        <button onclick="copyDiscord()">Discord: luckyluke7057</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    /* --- 1. Toast & Clipboard --- */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyDiscord() {
+      navigator.clipboard.writeText('luckyluke7057');
+      showToast('Copied Discord: luckyluke7057');
+    }
+
+    /* --- 2. Interactive Before/After Mobile dApp Sandbox --- */
+    let sandboxMode = 'broken';
+
+    function setSandbox(mode) {
+      sandboxMode = mode;
+      document.getElementById('btn-broken').className = 'mode-btn' + (mode === 'broken' ? ' active-broken' : '');
+      document.getElementById('btn-fixed').className = 'mode-btn' + (mode === 'fixed' ? ' active-fixed' : '');
+      resetSandbox();
+    }
+
+    function resetSandbox() {
+      const status = document.getElementById('sim-status-label');
+      const chain = document.getElementById('sim-chain');
+      const btn = document.getElementById('sim-mint-btn');
+      const out = document.getElementById('sim-output');
+      const cap = document.getElementById('sim-caption-text');
+
+      btn.classList.remove('frozen');
+      btn.disabled = false;
+      btn.textContent = 'Mint / Pay 0.01 ETH';
+      out.innerHTML = '';
+
+      if (sandboxMode === 'broken') {
+        status.textContent = 'BUGGY LAUNCH';
+        status.style.color = 'var(--danger)';
+        chain.textContent = 'ETH Mainnet';
+        chain.className = 'sim-chain-badge bad';
+        cap.textContent = 'Click Mint to see the launch bug →';
+      } else {
+        status.textContent = 'FIXED BY CARLO';
+        status.style.color = 'var(--ok)';
+        chain.textContent = 'ETH Mainnet';
+        chain.className = 'sim-chain-badge bad';
+        cap.textContent = 'Click Mint to test the 24h fix →';
+      }
+    }
+
+    function triggerSimAction() {
+      const chain = document.getElementById('sim-chain');
+      const btn = document.getElementById('sim-mint-btn');
+      const out = document.getElementById('sim-output');
+
+      if (sandboxMode === 'broken') {
+        btn.classList.add('frozen');
+        btn.disabled = true;
+        btn.textContent = 'Pending forever...';
+        out.innerHTML = `
+          <div class="broken-clip-box">
+            ✕ ERR_CHAIN_MISMATCH: Modal clipped off mobile screen &amp; button frozen!
+          </div>
+        `;
+      } else {
+        btn.disabled = true;
+        btn.textContent = 'Auto-switching to Base...';
+        out.innerHTML = `<div class="fixed-ok-box">→ Prompted 1-click switch to Base Mainnet...</div>`;
+
+        setTimeout(() => {
+          chain.textContent = 'Base Mainnet';
+          chain.className = 'sim-chain-badge good';
+          btn.textContent = 'Confirming tx...';
+          out.innerHTML = `<div class="fixed-ok-box">✓ Switched to Base.<br>→ Submitting transaction cleanly...</div>`;
+        }, 700);
+
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = 'Mint Again (Ready)';
+          out.innerHTML = `<div class="fixed-ok-box">✓ Confirmed on Base!<br>Receipt: basescan.org/tx/0x7c9...f2a ↗</div>`;
+        }, 1500);
+      }
+    }
+
+    /* --- 3. Interactive Sprint Configurator --- */
+    const PKGS = {
+      mobile: { name: 'Mobile & Wallet Fix', price: 80, hours: 24, selected: true },
+      claim:  { name: 'Mint / Claim / Checkout Page', price: 180, hours: 48, selected: false },
+      bot:    { name: 'Discord / Telegram Notifier Bot', price: 250, hours: 48, selected: false }
+    };
+
+    const ADDONS = {
+      rush:   { name: 'Rush 12h Priority', price: 50, selected: false },
+      multi:  { name: 'Base + ETH Multi-Chain', price: 40, selected: false },
+      deploy: { name: 'Vercel / Cloudflare Deploy', price: 30, selected: false }
+    };
+
+    let selectedChain = 'Base';
+
+    function togglePkg(key) {
+      PKGS[key].selected = !PKGS[key].selected;
+      const row = document.getElementById('row-' + key);
+      const box = row.querySelector('.check-box');
+      row.classList.toggle('selected', PKGS[key].selected);
+      box.textContent = PKGS[key].selected ? '✓' : '';
+      updateQuote();
+    }
+
+    function toggleDrawer(key) {
+      const drawer = document.getElementById('drawer-' + key);
+      const btn = document.querySelector('#row-' + key + ' .spec-toggle');
+      const isOpen = drawer.classList.toggle('open');
+      btn.textContent = isOpen ? '− Hide Deliverables' : '+ View Full Deliverables';
+    }
+
+    function toggleAddon(key) {
+      ADDONS[key].selected = !ADDONS[key].selected;
+      document.getElementById('addon-' + key).classList.toggle('active', ADDONS[key].selected);
+      updateQuote();
+    }
+
+    function setChain(chain) {
+      selectedChain = chain;
+      document.getElementById('chain-base').classList.toggle('active', chain === 'Base');
+      document.getElementById('chain-eth').classList.toggle('active', chain === 'Ethereum');
+      updateQuote();
+    }
+
+    function updateQuote() {
+      const activePkgs = Object.values(PKGS).filter(p => p.selected);
+      const activeAddons = Object.values(ADDONS).filter(a => a.selected);
+
+      const total = activePkgs.reduce((s, p) => s + p.price, 0) + activeAddons.reduce((s, a) => s + a.price, 0);
+      const deposit = total / 2;
+
+      document.getElementById('q-total').textContent = '$' + total;
+      document.getElementById('q-deposit').textContent = '$' + deposit;
+
+      if (activePkgs.length === 0) {
+        document.getElementById('brief-preview').textContent =
+          'Select at least one sprint package on the left to generate your ready-to-send brief.';
+        return;
+      }
+
+      const items = [
+        ...activePkgs.map(p => `- ${p.name} ($${p.price})`),
+        ...activeAddons.map(a => `- Add-on: ${a.name} (+$${a.price})`)
+      ].join('\n');
+
+      const eta = ADDONS.rush.selected ? '12h Rush' : (activePkgs.some(p => p.hours === 48) ? '48h' : '24h');
+
+      document.getElementById('brief-preview').textContent =
+`Hey Carlo, I'd like to book a Web3 sprint:
+${items}
+
+Total: $${total} USDC on ${selectedChain} (50% kickoff: $${deposit})
+Target turnaround: ${eta}
+Project / Repo link: [paste your link here]`;
+    }
+
+    function copyBrief() {
+      const text = document.getElementById('brief-preview').textContent;
+      navigator.clipboard.writeText(text);
+      showToast('Brief copied! Paste in X DM or Discord.');
+    }
+
+    updateQuote();
+  </script>
+</body>
+</html>
