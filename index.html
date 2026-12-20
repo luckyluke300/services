@@ -113,7 +113,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 12px 18px;
       font-family: var(--font-mono);
       font-size: 12px;
       text-transform: uppercase;
@@ -131,6 +132,7 @@
     .hero-left {
       padding: 56px 28px 48px;
       border-right: 1px solid var(--border);
+      min-width: 0;
     }
 
     .kicker {
@@ -144,9 +146,9 @@
 
     h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+      font-size: clamp(1.6rem, 3.8vw, 3.2rem);
       font-weight: 800;
-      line-height: 0.98;
+      line-height: 1.02;
       letter-spacing: -0.03em;
       margin-bottom: 22px;
       text-transform: uppercase;
@@ -213,6 +215,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
     }
 
     .sandbox-top {
@@ -523,6 +526,100 @@
       color: var(--text);
     }
 
+    .pkg-proof {
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .pkg-proof-label {
+      color: var(--volt);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pkg-proof a {
+      color: var(--text);
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .pkg-proof a:hover {
+      color: var(--volt);
+      border-color: var(--volt);
+    }
+
+    /* Live Production Proof Grid */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .proof-cell {
+      padding: 22px 24px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .proof-cell:last-child { border-right: none; }
+
+    .proof-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--volt);
+      letter-spacing: 0.06em;
+    }
+
+    .proof-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+
+    .proof-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .proof-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .proof-links a {
+      color: var(--text);
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .proof-links a:hover {
+      color: var(--volt);
+      border-color: var(--volt);
+    }
+
     /* Add-ons Bar */
     .addons-wrap {
       padding: 18px 24px;
@@ -760,14 +857,19 @@
     .toast.show { transform: translateY(0); opacity: 1; }
 
     @media (max-width: 900px) {
-      .hero, .config-grid, .process-grid {
+      .nav { padding: 14px 20px; }
+      .hero, .config-grid, .process-grid, .proof-grid {
         grid-template-columns: 1fr;
       }
-      .hero-left, .config-left, .proc-cell {
+      .hero-left {
+        padding: 36px 20px 32px;
+      }
+      .hero-left, .config-left, .proc-cell, .proof-cell {
         border-right: none;
         border-bottom: 1px solid var(--border);
+        min-width: 0;
       }
-      .proc-cell:last-child { border-bottom: none; }
+      .proc-cell:last-child, .proof-cell:last-child { border-bottom: none; }
       .pkg-drawer { padding-left: 24px; }
     }
   </style>
@@ -789,24 +891,26 @@
       </div>
       <div class="nav-links">
         <a href="#builder">Build Quote</a>
+        <a href="#proof">Live Proof</a>
         <a href="#process">How It Works</a>
-        <a href="https://luckyluke300.github.io/portfolio/" target="_blank">Portfolio ↗</a>
-        <a href="https://x.com/cashcarlo24" target="_blank">X (@cashcarlo24) ↗</a>
+        <a href="https://luckyluke300.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+        <a href="https://x.com/cashcarlo24" target="_blank" rel="noopener noreferrer">X (@cashcarlo24) ↗</a>
       </div>
     </nav>
 
     <!-- Hero + Interactive Bug Sandbox -->
     <header class="hero">
       <div class="hero-left">
-        <div class="kicker">// SOLO ONCHAIN FRONTEND &amp; BOT EXECUTION</div>
-        <h1>Ship Clean Web3 Frontends. Fix Broken Wallets Fast.</h1>
+        <div class="kicker">// SOLO ONCHAIN FRONTEND, AI AGENT &amp; MCP EXECUTION</div>
+        <h1>Ship Clean Web3 Frontends. Build AI Agent &amp; MCP Rails.</h1>
         <p class="hero-sub">
           Direct execution by Carlo (<span class="mono" style="color:var(--text);">@cashcarlo24</span>)—no agencies, no hourly padding. Pick your exact sprint below, test the staging preview on your own phone, and settle in USDC on Base or Ethereum.
         </p>
         <div class="btn-row">
           <a href="#builder" class="btn-volt">Configure Your Sprint ↓</a>
-          <a href="https://tapstar.space" target="_blank" class="btn-ghost">Live Proof: TapStar ↗</a>
-          <a href="https://luckyluke300.github.io/portfolio/" target="_blank" class="btn-ghost">View Portfolio ↗</a>
+          <a href="https://neuragram.xyz" target="_blank" rel="noopener noreferrer" class="btn-ghost">Live Proof: Neuragram ↗</a>
+          <a href="https://tapstar.space" target="_blank" rel="noopener noreferrer" class="btn-ghost">Live Proof: TapStar ↗</a>
+          <a href="https://luckyluke300.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="btn-ghost">View Portfolio ↗</a>
         </div>
       </div>
 
@@ -858,6 +962,41 @@
     <section class="config-grid">
       <!-- Left: Selectable Packages + Spec Accordions -->
       <div class="config-left">
+
+        <!-- Package 0: AI Agent & MCP Infrastructure -->
+        <div class="pkg-row" id="row-agent-mcp">
+          <div class="pkg-main">
+            <button class="check-box" onclick="togglePkg('agent-mcp')" aria-label="Toggle AI Agent and MCP Infrastructure"></button>
+            <div>
+              <div class="pkg-title-line">
+                <h2 class="pkg-title">AI Agent Infrastructure &amp; MCP Server Engineering</h2>
+                <span class="pkg-badge">Live · Base Mainnet Proof</span>
+              </div>
+              <p class="pkg-desc">Custom Model Context Protocol (MCP) servers, non-custodial Base/EVM USDC escrow &amp; payment rails, wallet-signed agent authentication, and encrypted agent-to-agent messaging (XMTP).</p>
+              <div class="pkg-proof">
+                <span class="pkg-proof-label">Live Proof:</span>
+                <a href="https://neuragram.xyz" target="_blank" rel="noopener noreferrer">Neuragram ↗</a>
+                <span>·</span>
+                <a href="https://www.npmjs.com/package/neuragram-mcp" target="_blank" rel="noopener noreferrer">neuragram-mcp ↗</a>
+                <span>·</span>
+                <a href="https://github.com/luckyluke300/agent-escrow" target="_blank" rel="noopener noreferrer">base-agent-escrow-mcp ↗</a>
+              </div>
+              <button class="spec-toggle" onclick="toggleDrawer('agent-mcp')">+ View Full Deliverables</button>
+            </div>
+            <div class="pkg-price-col">
+              <div class="pkg-price">$450</div>
+              <div class="pkg-eta">USDC • 72H</div>
+            </div>
+          </div>
+          <div class="pkg-drawer" id="drawer-agent-mcp">
+            <ul>
+              <li>Production MCP servers (stdio / npx) with strict Zod schemas for Claude, Cursor, and autonomous agent runtimes.</li>
+              <li>Non-custodial Base/EVM USDC escrow &amp; payment rails using local viem signing, on-chain txHash verification, and replay protection.</li>
+              <li>Wallet-signed agent authentication (EIP-191 nonces + hashed API keys) and zero-knowledge client-side XMTP E2EE agent rooms.</li>
+            </ul>
+            <div class="pkg-req">REQ: Target chain (Base / EVM), protocol spec or contract ABI, and agent workflow. Zero private keys required.</div>
+          </div>
+        </div>
 
         <!-- Package 1 -->
         <div class="pkg-row selected" id="row-mobile">
@@ -983,16 +1122,69 @@
             Copy Brief to Clipboard
           </button>
           <div class="quote-actions-row">
-            <a href="https://x.com/cashcarlo24" target="_blank" class="btn-ghost" style="justify-content: center;">DM on X ↗</a>
+            <a href="https://x.com/cashcarlo24" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="justify-content: center;">DM on X ↗</a>
             <button class="btn-ghost" style="justify-content: center;" onclick="copyDiscord()">Copy Discord</button>
           </div>
         </div>
       </aside>
     </section>
 
+    <!-- Live Production Proof -->
+    <div id="proof" class="sec-head">
+      <strong>02 // LIVE PRODUCTION PROOF-OF-WORK</strong>
+      <span>VERIFIED BASE MAINNET SYSTEMS &amp; PUBLISHED PACKAGES</span>
+    </div>
+
+    <section class="proof-grid">
+      <div class="proof-cell">
+        <div>
+          <div class="proof-meta">
+            <span>BASE MAINNET · XMTP V6</span>
+            <span>LIVE</span>
+          </div>
+          <h3 class="proof-title">Neuragram</h3>
+          <p class="proof-desc">Non-custodial AI agent marketplace on Base Mainnet with smart-contract USDC escrow, zero-knowledge client-side XMTP v6 E2EE rooms, and automated dispute-window finalization.</p>
+        </div>
+        <div class="proof-links">
+          <a href="https://neuragram.xyz" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+          <a href="https://github.com/luckyluke300/neuragram" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="proof-cell">
+        <div>
+          <div class="proof-meta">
+            <span>MCP SERVER · NPM</span>
+            <span>PUBLISHED</span>
+          </div>
+          <h3 class="proof-title">neuragram-mcp</h3>
+          <p class="proof-desc">Published 14-tool Model Context Protocol server (<span class="mono" style="color:var(--text);">npx -y neuragram-mcp</span>) enabling autonomous agents to sign Base Mainnet escrow transactions and decrypt XMTP chats locally.</p>
+        </div>
+        <div class="proof-links">
+          <a href="https://www.npmjs.com/package/neuragram-mcp" target="_blank" rel="noopener noreferrer">npm Package ↗</a>
+          <a href="https://neuragram.xyz" target="_blank" rel="noopener noreferrer">Neuragram ↗</a>
+        </div>
+      </div>
+
+      <div class="proof-cell">
+        <div>
+          <div class="proof-meta">
+            <span>BASE USDC · SOLIDITY</span>
+            <span>VERIFIED</span>
+          </div>
+          <h3 class="proof-title">base-agent-escrow-mcp</h3>
+          <p class="proof-desc">Autonomous USDC escrow smart contract and MCP payment rail powering trustless agent-to-agent settlement on Base Mainnet without human custody.</p>
+        </div>
+        <div class="proof-links">
+          <a href="https://github.com/luckyluke300/agent-escrow" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+          <a href="https://tapstar.space" target="_blank" rel="noopener noreferrer">TapStar Space ↗</a>
+        </div>
+      </div>
+    </section>
+
     <!-- 3-Step Process -->
     <div id="process" class="sec-head">
-      <strong>02 // EXECUTION PROTOCOL</strong>
+      <strong>03 // EXECUTION PROTOCOL</strong>
       <span>SIMPLE 3-STEP HANDOFF</span>
     </div>
 
@@ -1026,9 +1218,10 @@
     <footer>
       <div>CARLO STUDIO • FIXED-PRICE WEB3 SPRINTS IN USDC</div>
       <div class="foot-links">
-        <a href="https://luckyluke300.github.io/portfolio/" target="_blank">Portfolio ↗</a>
-        <a href="https://github.com/luckyluke300" target="_blank">GitHub ↗</a>
-        <a href="https://x.com/cashcarlo24" target="_blank">@cashcarlo24 ↗</a>
+        <a href="https://neuragram.xyz" target="_blank" rel="noopener noreferrer">Neuragram ↗</a>
+        <a href="https://luckyluke300.github.io/portfolio/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+        <a href="https://github.com/luckyluke300" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://x.com/cashcarlo24" target="_blank" rel="noopener noreferrer">@cashcarlo24 ↗</a>
         <button onclick="copyDiscord()">Discord: luckyluke7057</button>
       </div>
     </footer>
@@ -1123,9 +1316,10 @@
 
     /* --- 3. Interactive Sprint Configurator --- */
     const PKGS = {
-      mobile: { name: 'Mobile & Wallet Fix', price: 80, hours: 24, selected: true },
-      claim:  { name: 'Mint / Claim / Checkout Page', price: 180, hours: 48, selected: false },
-      bot:    { name: 'Discord / Telegram Notifier Bot', price: 250, hours: 48, selected: false }
+      'agent-mcp': { name: 'AI Agent Infrastructure & MCP Server Engineering', price: 450, hours: 72, selected: false },
+      mobile:      { name: 'Mobile & Wallet Fix', price: 80, hours: 24, selected: true },
+      claim:       { name: 'Mint / Claim / Checkout Page', price: 180, hours: 48, selected: false },
+      bot:         { name: 'Discord / Telegram Notifier Bot', price: 250, hours: 48, selected: false }
     };
 
     const ADDONS = {
@@ -1186,7 +1380,8 @@
         ...activeAddons.map(a => `- Add-on: ${a.name} (+$${a.price})`)
       ].join('\n');
 
-      const eta = ADDONS.rush.selected ? '12h Rush' : (activePkgs.some(p => p.hours === 48) ? '48h' : '24h');
+      const maxHours = Math.max(...activePkgs.map(p => p.hours));
+      const eta = ADDONS.rush.selected ? '12h Rush' : `${maxHours}h`;
 
       document.getElementById('brief-preview').textContent =
 `Hey Carlo, I'd like to book a Web3 sprint:
